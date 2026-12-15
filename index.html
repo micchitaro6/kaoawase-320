@@ -121,16 +121,17 @@ const PINK='#e8a0aa',BLUE='#8fb0cb';
 // 家の内側から外側へ
 // 家の内側から外側へ
 const egure=[['せいら',[427,386],'long'],['ひでお',[400,382],'short'],['あけみ',[374,388],'bob'],['とむ',[348,380],'spiky']];
-const komatsu=[['みちお',[649,386],'curly'],['しんじ',[675,382],'glasses'],['めぐみ',[701,388],'bob'],['あやの',[727,380],'bun']];
+const komatsu=[['みちお',[649,386],'curly'],['しんじ',[675,382],'glasses'],['めぐみ',[701,388],'bob2'],['あやの',[727,380],'bun']];
 const S='stroke="#2d3a50" stroke-width="1.8" stroke-linejoin="round"';
 const cap=(x,y,c)=>`<path d="M${x-10.8} ${y+1}C${x-12} ${y-15} ${x+12} ${y-15} ${x+10.8} ${y+1}Q${x+3} ${y-6} ${x-10.8} ${y+1}Z" fill="${c}" ${S}/>`;
 const hair=(t,x,y)=>{const BR='#8a5a3c',DK='#33302e';switch(t){
  case 'long':return[`<rect x="${x-13}" y="${y-7}" width="26" height="28" rx="9" fill="${BR}" ${S}/>`,`<path d="M${x-11} ${y+2}C${x-12} ${y-15} ${x+12} ${y-15} ${x+11} ${y+4}C${x+8} ${y-3} ${x+2} ${y-5} ${x-3} ${y-7}C${x-6} ${y-2} ${x-9} ${y} ${x-11} ${y+2}Z" fill="${BR}" ${S}/>`];
  case 'bob':return[`<rect x="${x-12.5}" y="${y-7}" width="25" height="16" rx="7" fill="${BR}" ${S}/>`,`<path d="M${x-11} ${y+1}C${x-11} ${y-14} ${x+11} ${y-14} ${x+11} ${y+1}C${x+5} ${y-4} ${x-4} ${y-5} ${x-11} ${y+1}Z" fill="${BR}" ${S}/>`];
+ case 'bob2':return[`<rect x="${x-12.5}" y="${y-7}" width="25" height="21" rx="8" fill="${BR}" ${S}/>`,`<path d="M${x-11} ${y+1}C${x-11} ${y-14} ${x+11} ${y-14} ${x+11} ${y+1}C${x+5} ${y-4} ${x-4} ${y-5} ${x-11} ${y+1}Z" fill="${BR}" ${S}/>`];
  case 'short':return['',cap(x,y,DK)];
  case 'spiky':return['',`<path d="M${x-11} ${y}L${x-12} ${y-8}L${x-7} ${y-8}L${x-7} ${y-15}L${x-2} ${y-10}L${x+1} ${y-16}L${x+4} ${y-10}L${x+10} ${y-13}L${x+8} ${y-6}L${x+12} ${y-4}L${x+10.8} ${y+1}Q${x+2} ${y-6} ${x-11} ${y}Z" fill="${DK}" ${S}/>`];
  case 'curly':return['',[[-9,-3],[-7,-9],[-2,-12],[3,-12],[8,-9],[10,-3],[0,-8]].map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="4.4" fill="#4a3326" ${S}/>`).join('')+[[-5,-7],[4,-7]].map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="3.6" fill="#4a3326"/>`).join('')];
- case 'glasses':return['',cap(x,y,'#a3a8af')];
+ case 'glasses':return['',cap(x,y,DK)];
  case 'bun':return[`<circle cx="${x}" cy="${y-13}" r="5" fill="${DK}" ${S}/>`,cap(x,y,DK)];}return['',''];};
 const glasses=(x,y)=>`<g fill="none" stroke="#2d3a50" stroke-width="1.5"><circle cx="${x-4}" cy="${y-.3}" r="3.4"/><circle cx="${x+4}" cy="${y-.3}" r="3.4"/><path d="M${x-.6} ${y-.6}h1.2"/></g>`;
 const person=(n,[x,y],t,i,c)=>{const w=20+n.length*15,[bk,fr]=hair(t,x,y);return `<a class="who" href="${esc(url(n))}" target="_blank" rel="noopener" data-n="${esc(n)}" aria-label="${esc(n)}さんのお返事フォームを開く"><title>${esc(n)}</title><g class="pp" style="animation-delay:${-(i*.37)}s">${bk}<rect x="${x-11.5}" y="${y+12}" width="23" height="${416-y}" rx="10" fill="${c}" stroke="#2d3a50" stroke-width="2.2"/><circle class="hd" cx="${x}" cy="${y}" r="10.5" fill="#f6dcc6" stroke="#2d3a50" stroke-width="2.2"/>${fr}<circle cx="${x-6.5}" cy="${y+3.5}" r="2.2" fill="#f0a6a6" opacity=".6"/><circle cx="${x+6.5}" cy="${y+3.5}" r="2.2" fill="#f0a6a6" opacity=".6"/><g class="ey" fill="#2d3a50" style="animation-delay:${-(i*.8)}s"><circle cx="${x-4}" cy="${y-.3}" r="1.4"/><circle cx="${x+4}" cy="${y-.3}" r="1.4"/></g><path d="M${x-3} ${y+3.6}Q${x} ${y+6.4} ${x+3} ${y+3.6}" fill="none" stroke="#2d3a50" stroke-width="1.5" stroke-linecap="round"/>${t==='glasses'?glasses(x,y):''}</g><g class="tag"><rect x="${x-w/2}" y="${y-46}" width="${w}" height="24" rx="12" fill="#2d3a50"/><path d="M${x-5} ${y-22.5}L${x} ${y-17}L${x+5} ${y-22.5}Z" fill="#2d3a50"/><text x="${x}" y="${y-29}" text-anchor="middle" font-size="13" font-weight="700" fill="#fffef9" font-family="Zen Maru Gothic,sans-serif">${esc(n)}</text></g><rect x="${x-14}" y="${y-16}" width="28" height="${432-y}" fill="transparent"/></a>`};
